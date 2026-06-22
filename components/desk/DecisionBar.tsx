@@ -1,6 +1,6 @@
 "use client";
 
-import { TriangleAlert, PenLine, ArrowUp } from "lucide-react";
+import { TriangleAlert, PenLine, ArrowUp, Check } from "lucide-react";
 
 interface Props {
   ownerSelected: boolean;
@@ -28,7 +28,7 @@ export function DecisionBar({
   };
 
   return (
-    <section className="rounded-[14px] border border-hairline bg-wash p-6">
+    <section className="elev rounded-[14px] border border-hairline bg-ground p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-[16px] font-bold text-ink">Decision</h2>
         <span className="text-[12.5px] text-muted">AI proposed · a named human decides</span>
@@ -58,12 +58,17 @@ export function DecisionBar({
         </li>
       </ol>
 
+      <label htmlFor="rationale" className="mt-4 block text-[12.5px] font-semibold text-ink">
+        Reason for decision{" "}
+        <span className="font-normal text-muted">· recorded to the audit log · required to sign</span>
+      </label>
       <input
+        id="rationale"
         type="text"
         value={rationale}
         onChange={(e) => setRationale(e.target.value)}
-        placeholder="One-line rationale — required before signing"
-        className="mt-4 w-full rounded-[10px] border border-hairline-strong bg-ground px-4 py-3 text-[14px] text-ink placeholder:text-faint focus:border-blue focus:outline-none"
+        placeholder="e.g. Claimant A reconciles on all four signals; B traces to the takeover device"
+        className="mt-1.5 w-full rounded-[10px] border border-hairline-strong bg-ground px-4 py-3 text-[14px] text-ink placeholder:text-faint focus:border-blue focus:outline-none"
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -124,11 +129,11 @@ function Dot({ done }: { done?: boolean }) {
   return (
     <span
       className={[
-        "flex h-4.5 w-4.5 flex-none items-center justify-center rounded-full text-[10px] font-bold",
+        "flex h-4.5 w-4.5 flex-none items-center justify-center rounded-full",
         done ? "bg-green text-white" : "border border-hairline-strong text-faint",
       ].join(" ")}
     >
-      {done ? "✓" : ""}
+      {done && <Check className="h-3 w-3" strokeWidth={3} />}
     </span>
   );
 }

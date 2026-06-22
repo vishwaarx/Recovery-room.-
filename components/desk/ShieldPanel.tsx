@@ -3,24 +3,24 @@
 import { useState } from "react";
 import { Shield, Eye, EyeOff } from "lucide-react";
 
-interface MaskedField {
+export interface MaskedField {
   label: string;
   masked: string;
   revealed: string;
 }
 
-const FIELDS: MaskedField[] = [
-  { label: "Owner email", masked: "••••••@••••.com", revealed: "[synthetic] reveal logged" },
-  { label: "Attacker IBAN", masked: "••••4821", revealed: "[synthetic] reveal logged" },
-  { label: "Owner phone", masked: "+•• ••• ••• 4471", revealed: "[synthetic] reveal logged" },
+const DEFAULT_FIELDS: MaskedField[] = [
+  { label: "Owner email", masked: "••••••@••••.com", revealed: "revealed · access logged" },
+  { label: "Attacker payout", masked: "••••0000", revealed: "revealed · access logged" },
+  { label: "Owner phone", masked: "+•• ••• ••• 4471", revealed: "revealed · access logged" },
 ];
 
-export function ShieldPanel() {
+export function ShieldPanel({ fields = DEFAULT_FIELDS }: { fields?: MaskedField[] }) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const toggle = (k: string) => setRevealed((r) => ({ ...r, [k]: !r[k] }));
 
   return (
-    <section className="rounded-[14px] border border-hairline bg-ground p-5">
+    <section className="elev rounded-[14px] border border-hairline bg-ground p-5">
       <div className="flex items-center gap-2.5">
         <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-navy text-white">
           <Shield className="h-4 w-4" strokeWidth={2} />
@@ -37,7 +37,7 @@ export function ShieldPanel() {
       </p>
 
       <ul className="mt-4 flex flex-col gap-2">
-        {FIELDS.map((f) => (
+        {fields.map((f) => (
           <li key={f.label} className="flex items-center justify-between rounded-[9px] border border-hairline bg-raised px-3 py-2">
             <div className="min-w-0">
               <p className="text-[11px] text-muted">{f.label}</p>

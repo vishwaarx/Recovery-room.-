@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { TopBar, Footer } from "@/components/Chrome";
 import { RecoveryDesk } from "@/components/desk/RecoveryDesk";
-import { getCase, heroCase } from "@/lib/data";
+import { getCase, queue } from "@/lib/data";
 
 export function generateStaticParams() {
-  return [{ id: heroCase.id }];
+  return queue.map((c) => ({ id: c.id }));
 }
 
 export default async function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -13,7 +13,7 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
   if (!data) notFound();
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-wash">
       <TopBar />
       <RecoveryDesk data={data} />
       <Footer />

@@ -14,14 +14,8 @@ function YouTubeMark() {
 
 function TcsMark() {
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="text-[21px] font-extrabold lowercase tracking-tight text-ink">tcs</span>
-      <span className="hidden leading-[1.05] sm:block" aria-hidden="true">
-        <span className="block text-[7.5px] font-semibold uppercase tracking-[0.14em] text-muted">Tata</span>
-        <span className="block text-[7.5px] font-semibold uppercase tracking-[0.14em] text-muted">Consultancy</span>
-        <span className="block text-[7.5px] font-semibold uppercase tracking-[0.14em] text-muted">Services</span>
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/tcs-logo.jpg" alt="Tata Consultancy Services" className="h-7 w-auto" />
   );
 }
 
@@ -38,7 +32,7 @@ export function TopBar() {
           </span>
         </Link>
         <p className="hidden font-mono text-[11.5px] tracking-tight text-faint md:block">
-          Technical Service Delivery · synthetic prototype · runs offline
+          Technical Service Delivery · hijacked-channel account recovery
         </p>
       </div>
     </header>
@@ -51,7 +45,7 @@ export function Footer() {
       <div className="hairline-b" />
       <div className="flex flex-col gap-2.5 pt-5 md:flex-row md:items-center md:justify-between">
         <p className="font-mono text-[11.5px] tracking-tight text-faint">
-          All channels, signals &amp; metrics are SYNTHETIC · no real accounts or PII
+          Read-only console · nothing is written to a platform system from here
         </p>
         <p className="text-[13px] font-semibold text-ink">
           We augment, never compete —{" "}

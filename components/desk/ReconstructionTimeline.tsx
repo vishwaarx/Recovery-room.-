@@ -48,13 +48,13 @@ export function ReconstructionTimeline({ events, assembled }: Props) {
   const toggle = (id: string) => setOpen((o) => ({ ...o, [id]: !o[id] }));
 
   return (
-    <section className="rounded-[14px] border-2 border-blue bg-ground p-6 shadow-[0_2px_14px_rgba(47,111,219,0.10)]">
+    <section className="elev rounded-[14px] border-2 border-blue bg-ground p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
             <h2 className="text-[16px] font-bold text-ink">Breach reconstruction</h2>
             <span className="rounded-[6px] bg-blue-pale px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-blue">
-              Hero
+              Evidence
             </span>
           </div>
           <p className="mt-1 text-[13px] text-muted">

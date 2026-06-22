@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Roboto_Flex, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  weight: ["400", "500", "600", "700", "800"],
+// YouTube's brand typeface is Roboto (YouTube Sans is proprietary). Roboto Flex
+// is the variable Roboto — exact weights, self-hosted at build, no runtime fetch.
+const roboto = Roboto_Flex({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-roboto",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500", "600"],
+const robotoMono = Roboto_Mono({
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
-  variable: "--font-plex-mono",
+  variable: "--font-roboto-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "The Residual Console · Recovery Room",
   description:
-    "Hijacked-channel account recovery — AI assembles the breach, a named human decides, the platform executes. Synthetic prototype, runs offline.",
+    "Hijacked-channel account recovery — AI assembles the breach, a named human decides, the platform executes.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${plexMono.variable} h-full`}>
+    <html lang="en" className={`${roboto.variable} ${robotoMono.variable} h-full`}>
       <body className="min-h-full antialiased">{children}</body>
     </html>
   );

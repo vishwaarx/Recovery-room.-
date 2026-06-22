@@ -6,7 +6,7 @@ import type { RestoreItem } from "@/lib/types";
 
 export function EscalatedPanel({ onReopen }: { onReopen: () => void }) {
   return (
-    <section className="rounded-[14px] border border-amber-line bg-amber-pale/50 p-6">
+    <section className="elev rounded-[14px] border border-amber-line bg-amber-pale/50 p-6">
       <div className="flex items-center gap-2.5">
         <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-amber text-white">
           <ShieldQuestion className="h-4 w-4" strokeWidth={2.2} />
@@ -41,7 +41,7 @@ interface Props {
 
 export function RestoreHandoff({ items, ownerLabel, rationale, executed }: Props) {
   return (
-    <section className="rounded-[14px] border border-green-line bg-green-pale/40 p-6">
+    <section className="elev rounded-[14px] border border-green-line bg-green-pale/40 p-6">
       <div className="flex items-center gap-2.5">
         <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-green text-white">
           <Check className="h-4 w-4" strokeWidth={3} />

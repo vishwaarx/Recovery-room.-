@@ -51,8 +51,8 @@
   --color-hairline: #e6e8ec;
   --color-hairline-strong: #d7dbe0;
 
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-mono: var(--font-plex-mono), "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-roboto-mono), "Roboto Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
   --radius-sm: 7px;
   --radius-md: 11px;
@@ -98,6 +98,29 @@ h1, h2, h3, h4, h5 { color: var(--color-ink); letter-spacing: -0.013em; }
 }
 
 .bar-fill { transition: width 900ms var(--ease-signal); }
+
+/* Floating-card elevation — lifts a card off the recessed (wash) page background.
+   On hover the section rises and gets a blue ring so its boundary is unmistakable. */
+.elev {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+.elev:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1.5px rgba(47, 111, 219, 0.35), 0 6px 14px rgba(15, 23, 42, 0.08),
+    0 18px 36px -10px rgba(15, 23, 42, 0.2);
+}
+
+/* Recovery-queue table grid — authored here so the column template applies reliably
+   in both dev (Turbopack) and build, unlike an arbitrary grid-cols-[…minmax…] class. */
+.queue-grid {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1.3fr) minmax(0, 1.6fr) 15rem 6.5rem 1.25rem;
+  align-items: center;
+  column-gap: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
 
 /* The igniting flag pulse on the exfiltration event */
 @keyframes ignite {

@@ -1,6 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, ShieldAlert, Lock } from "lucide-react";
+import { ChevronRight, ShieldAlert } from "lucide-react";
 import type { QueueItem } from "@/lib/types";
+
+// Shared column grid (template defined in globals.css as .queue-grid) — header and
+// every row use it so cells line up: marker · Channel · Displaying as · Status · Filed · ›
+const ROW = "queue-grid";
+
+const LABEL = "text-[10px] font-semibold uppercase tracking-[0.09em] text-faint";
 
 export function Queue({ items }: { items: QueueItem[] }) {
   return (
@@ -12,60 +18,67 @@ export function Queue({ items }: { items: QueueItem[] }) {
         reconstruct the breach, verify the true owner, and hand the platform a scoped restore.
       </p>
 
-      <div className="mt-7 flex flex-col gap-3">
-        {items.map((q) => (q.seeded ? <SeededRow key={q.id} item={q} /> : <ContextRow key={q.id} item={q} />))}
+      <div className="mt-7 overflow-x-auto">
+        <div className="min-w-[800px] overflow-hidden rounded-[14px] border border-hairline bg-ground">
+          {/* Column headers (labels live here once, not on every row) */}
+          <div className={`${ROW} h-10 border-b border-hairline bg-wash`}>
+            <span aria-hidden="true" />
+            <span className={LABEL}>Channel</span>
+            <span className={LABEL}>Displaying as</span>
+            <span className={LABEL}>Status</span>
+            <span className={`${LABEL} text-right`}>Filed</span>
+            <span aria-hidden="true" />
+          </div>
+
+          <div className="divide-y divide-hairline">
+            {items.map((q) => (
+              <Row key={q.id} item={q} />
+            ))}
+          </div>
+        </div>
       </div>
 
-      <p className="mt-5 font-mono text-[11.5px] text-faint">
-        1 case seeded for this prototype · the rest are synthetic queue context
+      <p className="mt-4 font-mono text-[11.5px] text-faint">
+        Open any case to reconstruct the breach, verify the true owner, and hand off a scoped restore.
       </p>
     </main>
   );
 }
 
-function SeededRow({ item }: { item: QueueItem }) {
-  return (
-    <Link
-      href={`/case/${item.id}`}
-      className="group flex items-center gap-4 rounded-[14px] border border-blue-line bg-ground p-5 transition-shadow hover:shadow-[0_4px_18px_rgba(47,111,219,0.12)]"
-    >
-      <span className="flex h-11 w-11 flex-none items-center justify-center rounded-[11px] bg-crimson-pale text-crimson">
-        <ShieldAlert className="h-5 w-5" strokeWidth={2} />
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <p className="truncate text-[16px] font-bold text-ink">
-            now “{item.channelNow}”
-          </p>
-          <span className="rounded-pill bg-crimson-pale px-2 py-0.5 text-[10.5px] font-semibold text-crimson-ink">
-            {item.status}
-          </span>
-        </div>
-        <p className="mt-0.5 text-[13.5px] text-muted">
-          was <span className="font-medium text-body">{item.channelWas}</span> · {item.filedAgo}
-        </p>
-      </div>
-      <span className="flex items-center gap-1.5 rounded-pill bg-blue px-4 py-2 text-[13px] font-semibold text-white transition-colors group-hover:bg-blue-deep">
-        Open desk
-        <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-      </span>
-    </Link>
-  );
-}
+function Row({ item }: { item: QueueItem }) {
+  const triage = item.status.includes("triage");
+  const iconTone = triage ? "text-amber" : "text-crimson";
+  const dotTone = triage ? "bg-amber-dot" : "bg-crimson";
 
-function ContextRow({ item }: { item: QueueItem }) {
-  return (
-    <div className="flex items-center gap-4 rounded-[14px] border border-hairline bg-raised p-5 opacity-65">
-      <span className="flex h-11 w-11 flex-none items-center justify-center rounded-[11px] bg-sunken text-faint">
-        <Lock className="h-4.5 w-4.5" strokeWidth={2} />
+  const info = (
+    <>
+      <ShieldAlert className={`h-4 w-4 flex-none ${iconTone}`} strokeWidth={2} />
+      <span className="min-w-0 truncate text-[15px] font-bold text-ink">{item.channelWas}</span>
+      <span className="min-w-0 truncate text-[13.5px] text-muted">“{item.channelNow}”</span>
+      <span className="flex min-w-0 items-center gap-2">
+        <span className={`h-1.5 w-1.5 flex-none rounded-full ${dotTone}`} aria-hidden="true" />
+        <span className="min-w-0 truncate text-[12.5px] text-body">{item.status}</span>
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px] font-semibold text-body">now “{item.channelNow}”</p>
-        <p className="mt-0.5 text-[13px] text-muted">
-          was <span className="font-medium">{item.channelWas}</span> · {item.filedAgo}
-        </p>
+      <span className="whitespace-nowrap text-right font-mono text-[12px] text-faint">{item.filedAgo}</span>
+    </>
+  );
+
+  if (!item.seeded) {
+    return (
+      <div className={`${ROW} h-[60px] opacity-55`}>
+        {info}
+        <span className="text-right font-mono text-[10px] text-faint">—</span>
       </div>
-      <span className="font-mono text-[11px] text-faint">not seeded</span>
-    </div>
+    );
+  }
+
+  return (
+    <Link href={`/case/${item.id}`} className={`${ROW} group h-[60px] transition-colors hover:bg-wash`}>
+      {info}
+      <ChevronRight
+        className="h-4 w-4 justify-self-end text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-blue"
+        strokeWidth={2.2}
+      />
+    </Link>
   );
 }

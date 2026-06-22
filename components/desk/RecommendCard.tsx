@@ -12,8 +12,10 @@ export function RecommendCard({
   revealed: boolean;
 }) {
   const pct = Math.round(recommendation.confidence * 100);
+  // Fill colour reflects the level: low = crimson, mid = amber, high = green.
+  const tone = pct >= 80 ? "bg-green" : pct >= 55 ? "bg-amber-dot" : "bg-crimson";
   return (
-    <section className="rounded-[14px] border border-blue-line bg-blue-pale p-5">
+    <section className="elev rounded-[14px] border border-blue-line bg-blue-pale p-5">
       <div className="flex items-center justify-between">
         <p className="text-[11px] font-bold uppercase tracking-[0.07em] text-blue">AI recommendation</p>
         <span
@@ -34,8 +36,12 @@ export function RecommendCard({
           {recommendation.confidence.toFixed(2)}
         </span>
       </div>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white">
-        <div className="bar-fill h-full rounded-full bg-blue" style={{ width: revealed ? `${pct}%` : "0%" }} />
+      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-sunken">
+        <div
+          className={`bar-fill h-full rounded-full ${tone}`}
+          style={{ width: revealed ? `${pct}%` : "0%" }}
+          aria-hidden="true"
+        />
       </div>
       <p className="mt-2 text-[11.5px] text-muted">Confidence decides who reviews — it never decides the case.</p>
     </section>

@@ -1,3 +1,5 @@
+import { Check } from "lucide-react";
+
 const STEPS = ["Alert", "Timeline", "Scoped", "Decided", "Handback"] as const;
 
 export function Stepper({ current }: { current: number }) {
@@ -21,7 +23,7 @@ export function Stepper({ current }: { current: number }) {
                       : "border-hairline-strong bg-ground text-faint",
                 ].join(" ")}
               >
-                {done ? "✓" : n}
+                {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : n}
               </span>
               <span className={`text-[12.5px] font-medium ${reached ? "text-ink" : "text-faint"}`}>{label}</span>
             </div>

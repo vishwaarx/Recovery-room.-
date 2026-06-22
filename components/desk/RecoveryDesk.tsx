@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { ArrowLeft, RotateCcw, ShieldCheck, Hand } from "lucide-react";
 import type { Proposal, RecoveryCase } from "@/lib/types";
+import { isContested } from "@/lib/verdict";
 import { Stepper } from "./Stepper";
-import { ShieldPanel } from "./ShieldPanel";
+import { ShieldPanel, type MaskedField } from "./ShieldPanel";
+import { BreachSummary } from "./BreachSummary";
+import { ContainmentStatus } from "./ContainmentStatus";
 import { ReconstructionTimeline } from "./ReconstructionTimeline";
 import { ImposterCheck } from "./ImposterCheck";
 import { RecommendCard } from "./RecommendCard";
@@ -14,6 +17,20 @@ import { RestoreHandoff, EscalatedPanel } from "./RestoreHandoff";
 import { Scoreboard } from "./Scoreboard";
 
 const PHASE = { ALERT: 1, TIMELINE: 2, SCOPED: 3, DECIDED: 4, HANDBACK: 5 } as const;
+
+/** Labelled divider that demarcates each stage of the desk workflow. */
+function SectionHeader({ n, title, hint }: { n: number; title: string; hint?: string }) {
+  return (
+    <div className="mb-5 mt-12 flex items-center gap-3">
+      <span className="tnum flex h-6 w-6 flex-none items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white">
+        {n}
+      </span>
+      <h2 className="flex-none text-[12px] font-bold uppercase tracking-[0.07em] text-ink">{title}</h2>
+      {hint && <span className="flex-none text-[12px] text-muted">· {hint}</span>}
+      <span className="h-px flex-1 bg-hairline" aria-hidden="true" />
+    </div>
+  );
+}
 
 export function RecoveryDesk({ data }: { data: RecoveryCase }) {
   const [phase, setPhase] = useState<number>(PHASE.ALERT);
@@ -76,6 +93,23 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
   const scoped = phase >= PHASE.SCOPED;
   const ownerLabel = owner ? data.claimants.find((c) => c.id === owner)?.label ?? null : null;
 
+  // Per-case masked fields for the Shield — the attacker payout target differs by case.
+  const payoutItem = data.restoreList.find((r) => /payout/i.test(r.label));
+  const payoutMasked = payoutItem?.detail.match(/•{2,}\w+/)?.[0] ?? "••••0000";
+  const payoutIsWallet = /wallet|crypto/i.test(payoutItem?.detail ?? "");
+  const shieldFields: MaskedField[] = [
+    { label: "Owner email", masked: "••••••@••••.com", revealed: "revealed · access logged" },
+    {
+      label: payoutIsWallet ? "Attacker wallet" : "Attacker IBAN",
+      masked: payoutMasked,
+      revealed: "revealed · access logged",
+    },
+    { label: "Owner phone", masked: "+•• ••• ••• 4471", revealed: "revealed · access logged" },
+  ];
+
+  // Contested ownership (no clear true owner) → the escalate path. Show the value callout.
+  const contested = isContested(data.claimants);
+
   return (
     <main className="mx-auto max-w-(--shell-max) px-7 pt-7">
       {/* Case header */}
@@ -100,17 +134,12 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
         </span>
       </div>
 
-      {/* Governing banner */}
-      <div className="mt-5 flex items-start gap-3 rounded-[12px] border border-blue-line bg-blue-pale px-5 py-3.5">
-        <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-[6px] bg-blue text-[13px] font-bold text-white" aria-hidden="true">
-          §
-        </span>
-        <p className="text-[14px] leading-relaxed text-ink">
-          <span className="font-bold">AI assembles and proposes. A named human decides.</span>{" "}
-          <span className="text-muted">
-            No consequential or irreversible action is taken by the system alone (DSA Art. 20(6); statement of reasons
-            under Art. 17).
-          </span>
+      {/* Governing banner — one compact line */}
+      <div className="mt-5 flex items-center gap-2.5 rounded-[10px] border border-blue-line bg-blue-pale px-4 py-2.5">
+        <ShieldCheck className="h-4 w-4 flex-none text-blue" strokeWidth={2.2} aria-hidden="true" />
+        <p className="text-[12.5px] leading-snug">
+          <span className="font-semibold text-ink">AI proposes · a named human decides · the platform executes.</span>{" "}
+          <span className="text-muted">No system-only action · DSA Art. 20(6) · 17.</span>
         </p>
       </div>
 
@@ -129,17 +158,35 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
         </button>
       </div>
 
-      {/* Hero row: timeline + (shield, recommend) */}
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <SectionHeader n={1} title="Reconstruct the breach" hint="auto-assembled from 5 logs" />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
         <ReconstructionTimeline events={data.timeline} assembled={assembled} />
         <div className="flex flex-col gap-4">
-          <ShieldPanel />
-          <RecommendCard recommendation={proposal.recommendation} source={proposal.source} revealed={scoped} />
+          <ShieldPanel fields={shieldFields} />
+          <BreachSummary events={data.timeline} />
+          <ContainmentStatus events={data.timeline} />
         </div>
       </div>
 
-      {/* Imposter check */}
-      <div id="imposter" className="mt-4 scroll-mt-20">
+      <SectionHeader n={2} title="Verify the true owner" hint="AI proposes · you decide" />
+      <div id="imposter" className="flex scroll-mt-20 flex-col gap-4">
+        {contested && (
+          <div className="elev flex items-start gap-3 rounded-[12px] border border-amber-line bg-amber-pale/60 px-5 py-4">
+            <span className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-[8px] bg-amber text-white">
+              <Hand className="h-4 w-4" strokeWidth={2.2} />
+            </span>
+            <div>
+              <p className="text-[14px] font-bold text-ink">Protective hold</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-body">
+                Ownership is contested — restoring to either party would itself be a harm, so the system does not
+                pick. The takeover is confirmed and already contained (payout frozen, channel name &amp; videos held);
+                the case routes to a Tier-3 identity review with the breach evidence fully assembled. Nothing
+                irreversible has happened.
+              </p>
+            </div>
+          </div>
+        )}
+        <RecommendCard recommendation={proposal.recommendation} source={proposal.source} revealed={scoped} />
         <ImposterCheck
           claimants={data.claimants}
           proposedOwner={data.proposedOwner}
@@ -149,8 +196,8 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
         />
       </div>
 
-      {/* Decision / handoff / escalation */}
-      <div className="mt-4">
+      <SectionHeader n={3} title="Decide & sign" hint="named human · logged rationale" />
+      <div>
         {outcome === "signed" ? (
           <RestoreHandoff
             items={data.restoreList}
@@ -172,8 +219,8 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
         )}
       </div>
 
-      {/* Scoreboard */}
-      <div className="mt-8">
+      <SectionHeader n={4} title="Outcome" hint="value the platform sees" />
+      <div>
         <Scoreboard tiles={data.scoreboard} />
       </div>
     </main>
