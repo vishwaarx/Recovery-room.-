@@ -48,16 +48,11 @@ export function ReconstructionTimeline({ events, assembled }: Props) {
   const toggle = (id: string) => setOpen((o) => ({ ...o, [id]: !o[id] }));
 
   return (
-    <section className="elev rounded-[14px] border-2 border-blue bg-ground p-6">
+    <section className="elev rounded-[14px] border border-hairline bg-ground p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-[16px] font-bold text-ink">Breach reconstruction</h2>
-            <span className="rounded-[6px] bg-blue-pale px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-blue">
-              Evidence
-            </span>
-          </div>
-          <p className="mt-1 text-[13px] text-muted">
+          <h2 className="text-[15px] font-bold text-ink">Reconstructed timeline</h2>
+          <p className="mt-1 text-[12.5px] text-muted">
             Assembled from 5 separate logs · AI proposes, it does not decide
           </p>
         </div>

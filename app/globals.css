@@ -36,6 +36,8 @@
   /* Navy — shielded / synthetic media */
   --color-navy: #0f1f3a;
   --color-navy-soft: #1b2d4d;
+  --color-navy-pale: #eef1f7;
+  --color-navy-line: #d4dcea;
 
   /* Ink scale (≥4.5:1 on white) */
   --color-ink: #0f172a;
@@ -120,6 +122,20 @@ h1, h2, h3, h4, h5 { color: var(--color-ink); letter-spacing: -0.013em; }
   column-gap: 1.5rem;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
+}
+
+/* Three-lens desk layout: Shield · Evidence (hero) · Pattern. Authored so the
+   column template applies reliably in dev (Turbopack) and build. */
+.desk-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: stretch; /* equal-height boxes */
+}
+@media (min-width: 1024px) {
+  .desk-cols {
+    grid-template-columns: 1fr 1fr 1fr; /* equal width → matching aspect ratio */
+  }
 }
 
 /* The igniting flag pulse on the exfiltration event */

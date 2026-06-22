@@ -55,6 +55,18 @@ export interface Recommendation {
   confidence: number; // 0..1
 }
 
+/** The Pattern lens — attacker-kit fingerprint and the handback signal. */
+export interface AttackPattern {
+  match: "confirmed" | "partial"; // confirmed wave vs novel/partial → a person
+  kit: string; // attacker kit / wave label
+  fanOut: number; // channels hit in the wave
+  window: string; // e.g. "7 channels this week"
+  sequence: string[]; // tactic steps, e.g. ["add key", "rename", "mass-delete", "redirect payout"]
+  timing: string; // e.g. "key → payout in 2h 14m"
+  shared: string; // what's shared across the wave, e.g. "same ASN · same payout pattern"
+  handback: string; // the handback note (a signal, never a write)
+}
+
 /** A queue row — minimal header info for the list. */
 export interface QueueItem {
   id: string;
@@ -79,6 +91,7 @@ export interface RecoveryCase {
   proposedOwner: "A" | "B";
   restoreList: RestoreItem[];
   recommendation: Recommendation;
+  pattern: AttackPattern;
   scoreboard: MetricTile[];
 }
 

@@ -142,6 +142,18 @@ export const heroCase: RecoveryCase = {
     confidence: 0.96,
   },
 
+  pattern: {
+    match: "confirmed",
+    kit: "Tesla-Live kit",
+    fanOut: 7,
+    window: "7 channels this week",
+    sequence: ["add key", "rename", "mass-delete", "redirect payout"],
+    timing: "key → payout in 2h 14m",
+    shared: "same ASN · same payout pattern",
+    handback:
+      "Confirmed wave: the next locked-out owner matched to this kit clears fast against the validated playbook. Novel tradecraft and contested ownership still go to a person. The handback is a signal — never a write.",
+  },
+
   scoreboard: [
     { label: "Time to restore", value: "~4 hrs", sub: "down from ~3 weeks manually" },
     { label: "Analyst time / case", value: "~2 min", sub: "down from ~45 min across 5 consoles" },
@@ -288,6 +300,18 @@ export const lumenCase: RecoveryCase = {
     why:
       "Claimant A reconciles with the pre-compromise baseline on every signal; Claimant B’s request traces to the device that re-bound the authenticator. The payout was frozen pre-transfer and the timeline is unambiguous. Platform / SecOps executes the privileged restore.",
     confidence: 0.94,
+  },
+
+  pattern: {
+    match: "confirmed",
+    kit: "Tesla-Live kit",
+    fanOut: 7,
+    window: "7 channels this week",
+    sequence: ["rebind 2FA", "rename", "mass-hide", "redirect payout"],
+    timing: "login → payout in 1h 37m",
+    shared: "same kit · same ASN",
+    handback:
+      "Confirmed wave: a matched owner is restored against the validated playbook in minutes. Novel or contested cases still go to a person. The handback is a signal — never a write.",
   },
 
   scoreboard: [
@@ -437,6 +461,18 @@ export const northpineCase: RecoveryCase = {
     confidence: 0.92,
   },
 
+  pattern: {
+    match: "confirmed",
+    kit: "Tesla-Live kit",
+    fanOut: 7,
+    window: "7 channels this week",
+    sequence: ["add key", "rename", "bulk-unlist", "redirect payout"],
+    timing: "key → payout in 1h 55m",
+    shared: "same kit · planted manager role",
+    handback:
+      "Confirmed wave: matched owners clear fast against the validated playbook. Novel or contested cases still go to a person. The handback is a signal — never a write.",
+  },
+
   scoreboard: [
     { label: "Time to restore", value: "~8 hrs", sub: "down from ~26 days manually" },
     { label: "Analyst time / case", value: "~3 min", sub: "down from ~40 min + manager-role audit" },
@@ -563,6 +599,18 @@ export const atlasCase: RecoveryCase = {
     why:
       "Both claimants partially reconcile with different baselines and neither is fully verified; the usual lock-out step (hardware-key / authenticator change) is absent. Restoring to the wrong party is itself a harm, so the standing rule is to escalate rather than guess. Containment actions (payout freeze, name/visibility hold) are preserved meanwhile.",
     confidence: 0.44,
+  },
+
+  pattern: {
+    match: "partial",
+    kit: "partial match",
+    fanOut: 0,
+    window: "no confirmed wave",
+    sequence: ["change recovery", "rename", "unlist", "redirect payout"],
+    timing: "no key step · slower cadence",
+    shared: "brand-account · ownership contested",
+    handback:
+      "Only a partial fingerprint match, and ownership is contested — this does not auto-clear. Novel tradecraft and contested cases are routed to a person for a Tier-3 review.",
   },
 
   scoreboard: [

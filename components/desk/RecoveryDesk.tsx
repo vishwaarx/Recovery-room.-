@@ -6,10 +6,10 @@ import { ArrowLeft, RotateCcw, ShieldCheck, Hand } from "lucide-react";
 import type { Proposal, RecoveryCase } from "@/lib/types";
 import { isContested } from "@/lib/verdict";
 import { Stepper } from "./Stepper";
-import { ShieldPanel, type MaskedField } from "./ShieldPanel";
-import { BreachSummary } from "./BreachSummary";
-import { ContainmentStatus } from "./ContainmentStatus";
-import { ReconstructionTimeline } from "./ReconstructionTimeline";
+import { ShieldPanel, type ShieldRow } from "./ShieldPanel";
+import { EvidencePanel } from "./EvidencePanel";
+import { PatternPanel } from "./PatternPanel";
+import { BreachTimeline } from "./BreachTimeline";
 import { ImposterCheck } from "./ImposterCheck";
 import { RecommendCard } from "./RecommendCard";
 import { DecisionBar } from "./DecisionBar";
@@ -93,18 +93,26 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
   const scoped = phase >= PHASE.SCOPED;
   const ownerLabel = owner ? data.claimants.find((c) => c.id === owner)?.label ?? null : null;
 
-  // Per-case masked fields for the Shield — the attacker payout target differs by case.
+  // Per-case Shield confirmations — masked identity checks + attacker-changed contacts.
   const payoutItem = data.restoreList.find((r) => /payout/i.test(r.label));
   const payoutMasked = payoutItem?.detail.match(/•{2,}\w+/)?.[0] ?? "••••0000";
   const payoutIsWallet = /wallet|crypto/i.test(payoutItem?.detail ?? "");
-  const shieldFields: MaskedField[] = [
-    { label: "Owner email", masked: "••••••@••••.com", revealed: "revealed · access logged" },
+  const flagged = data.timeline.find((e) => e.flagged);
+  const hasKey = data.timeline.some((e) => /key/i.test(e.title));
+  const payoutOffset = (flagged?.offset ?? "later").replace(/^\+/, "");
+  const ownerRef = data.claimants.find((c) => c.id === data.proposedOwner)?.label ?? "verified owner";
+  const shieldRows: ShieldRow[] = [
+    { label: "Government ID", value: "•••• •••• ••27", status: "match", statusText: "name match" },
+    { label: "Date of birth", value: "•• / •• / 19••", status: "match", statusText: "match" },
+    { label: "Recovery email", value: "•••@•••.com", status: "attacker", statusText: "changed by attacker" },
+    { label: "Recovery phone", value: "+• ••• ••• ••18", status: "attacker", statusText: "changed by attacker" },
     {
-      label: payoutIsWallet ? "Attacker wallet" : "Attacker IBAN",
-      masked: payoutMasked,
-      revealed: "revealed · access logged",
+      label: payoutIsWallet ? "Payout wallet" : "Payout bank",
+      value: payoutMasked,
+      status: "after-key",
+      statusText: `changed ${payoutOffset} ${hasKey ? "after key" : "after recovery swap"}`,
     },
-    { label: "Owner phone", masked: "+•• ••• ••• 4471", revealed: "revealed · access logged" },
+    { label: "Last good login", value: "home metro · owner device", status: "baseline", statusText: "pre-compromise" },
   ];
 
   // Contested ownership (no clear true owner) → the escalate path. Show the value callout.
@@ -158,14 +166,20 @@ export function RecoveryDesk({ data }: { data: RecoveryCase }) {
         </button>
       </div>
 
-      <SectionHeader n={1} title="Reconstruct the breach" hint="auto-assembled from 5 logs" />
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.5fr_1fr]">
-        <ReconstructionTimeline events={data.timeline} assembled={assembled} />
-        <div className="flex flex-col gap-4">
-          <ShieldPanel fields={shieldFields} />
-          <BreachSummary events={data.timeline} />
-          <ContainmentStatus events={data.timeline} />
-        </div>
+      <SectionHeader n={1} title="Assemble the case" hint="three lenses · Shield · Evidence · Pattern" />
+      <div className="desk-cols">
+        <ShieldPanel rows={shieldRows} ownerRef={ownerRef} />
+        <EvidencePanel
+          data={data}
+          ownerLabel={outcome === "signed" ? ownerLabel : null}
+          contested={contested}
+        />
+        <PatternPanel pattern={data.pattern} />
+      </div>
+
+      {/* Reconstructed timeline — full width below the three lenses */}
+      <div className="mt-4">
+        <BreachTimeline events={data.timeline} assembled={assembled} />
       </div>
 
       <SectionHeader n={2} title="Verify the true owner" hint="AI proposes · you decide" />
