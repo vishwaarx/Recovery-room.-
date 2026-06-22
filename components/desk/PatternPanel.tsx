@@ -27,12 +27,7 @@ export function PatternPanel({ pattern }: { pattern: AttackPattern }) {
     <section className="elev overflow-hidden rounded-[14px] border border-green-line bg-ground">
       <BlockHeader tone="green" title="Pattern" subtitle="Fingerprint & hand back" />
       <div className="p-6">
-        <p className="text-[12px] leading-relaxed text-muted">
-          This hijack isn’t a one-off — it matches a known attacker kit hitting many channels. Confirming it lets the
-          next matched case clear fast.
-        </p>
-
-        <p className={`mt-4 text-[11px] font-bold uppercase tracking-[0.07em] ${accent}`}>Attacker playbook</p>
+        <p className={`text-[11px] font-bold uppercase tracking-[0.07em] ${accent}`}>Attacker playbook</p>
         <p className="mt-2 inline-flex rounded-[7px] bg-sunken px-2.5 py-1 font-mono text-[11.5px] font-medium text-body">
           {pattern.sequence.join("  →  ")}
         </p>
@@ -44,20 +39,7 @@ export function PatternPanel({ pattern }: { pattern: AttackPattern }) {
               <p className={`text-center text-[10px] font-bold uppercase tracking-[0.1em] ${accent}`}>
                 Wave · {pattern.fanOut} channels this week
               </p>
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-                {Array.from({ length: pattern.fanOut }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={
-                      i === 0
-                        ? "h-3 w-3 flex-none rounded-full bg-green ring-2 ring-green-pale"
-                        : "h-2.5 w-2.5 flex-none rounded-full bg-green-line"
-                    }
-                    aria-hidden="true"
-                  />
-                ))}
-              </div>
-              <p className="mt-3 text-center text-[11px] text-muted">
+              <p className="mt-2 text-center text-[11px] text-muted">
                 this channel · {pattern.fanOut - 1} others, same kit
               </p>
             </>
