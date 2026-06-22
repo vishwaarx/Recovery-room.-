@@ -43,7 +43,7 @@ export function EvidencePanel({
       <BlockHeader tone="blue" title="Evidence" subtitle="Assemble & propose · the spine" />
       <div className="p-6">
         <dl className="divide-y divide-hairline">
-          <Fact label="Channel" value={`was ${data.channelWas}`} />
+          <Fact label="Channel" value={data.channelWas} />
           <Fact label="Renamed to" value={`“${data.channelNow}”${renamedAt ? ` · ${renamedAt}` : ""}`} />
           <Fact label="Subscribers" value={data.subs} />
           <Fact label="Filed" value={data.filedAgo} />

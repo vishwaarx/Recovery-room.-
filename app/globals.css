@@ -63,7 +63,7 @@
 }
 
 :root {
-  --shell-max: 1180px;
+  --shell-max: min(1560px, 95vw);
   --ease-signal: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -134,7 +134,7 @@ h1, h2, h3, h4, h5 { color: var(--color-ink); letter-spacing: -0.013em; }
 }
 @media (min-width: 1024px) {
   .desk-cols {
-    grid-template-columns: 1fr 1fr 1fr; /* equal width → matching aspect ratio */
+    grid-template-columns: 1.1fr 1.35fr 1fr; /* Shield · Evidence (widest, the spine) · Pattern */
   }
 }
 
